@@ -9,5 +9,9 @@ namespace ParkingMatt.Models
         {
         }
         public DbSet<Empleado> Empleados { get; set; }
+
+        public DbSet<TipoVehiculo> TipoVehiculo { get; set; }
+
+        public DbSet<Celda> Celda { get; set; }
     }
 }
