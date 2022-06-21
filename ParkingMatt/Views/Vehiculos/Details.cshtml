@@ -14,13 +14,15 @@
             @Html.DisplayNameFor(model => model.TipoId)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.TipoId)
+            @ViewBag.Tipo.Nombre
         </dd>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.PropietarioId)
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.PropietarioId)
+            -
+            @ViewBag.Prop.Nombre
         </dd>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Cilindraje)

@@ -21,6 +21,12 @@ namespace ParkingMatt.Controllers
         // GET: Vehiculos
         public async Task<IActionResult> Index()
         {
+            //Buscar como hacerlo mejor y reducir de 3 a 1 consulta
+            var empleadoVehiculo = _context.Vehiculos.Join(_context.Empleados,veh => veh.PropietarioId,emp => emp.Cc,(veh,emp) => new { veh,emp }).ToList();
+            var tipoVehiculo= _context.Vehiculos.Join(_context.TipoVehiculo, veh => veh.TipoId, tp => tp.Id, (veh, tp) => new { veh, tp }).ToList();
+            ViewData["empleadoVehiculos"] = empleadoVehiculo;
+            ViewData["tipoVehiculo"] = tipoVehiculo;
+            //--------------------------------------------
 
               return _context.Vehiculos != null ? 
                           View(await _context.Vehiculos.ToListAsync()) :
@@ -41,7 +47,14 @@ namespace ParkingMatt.Controllers
             {
                 return NotFound();
             }
-
+            var v = _context.Vehiculos.Find(id);
+            if (v != null) 
+            {
+                ViewData["Tipo"] = _context.TipoVehiculo.Find(v.TipoId);
+                ViewData["Prop"] = _context.Empleados.Find(v.PropietarioId);
+            }
+            
+                    
             return View(vehiculo);
         }
 
@@ -84,6 +97,8 @@ namespace ParkingMatt.Controllers
             {
                 return NotFound();
             }
+            ViewData["listTipo"] = _context.TipoVehiculo.ToList();
+            ViewData["listProp"] = _context.Empleados.ToList();
             return View(vehiculo);
         }
 

@@ -47,10 +47,27 @@
             </td>
 
             <td>
-                @Html.DisplayFor(modelItem => item.TipoId)
+                
+                    @foreach (var i in ViewBag.tipoVehiculo)
+                    {
+                         @if (item.TipoId == i.veh.TipoId)
+                        {
+                            @(i.tp.Nombre)
+                        }
+                        
+                    }
+               
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.PropietarioId)
+                
+                @foreach (var i in ViewBag.empleadoVehiculos)
+                    {
+                         @if (item.PropietarioId == i.veh.PropietarioId)
+                        {
+                            @(i.emp.Nombre)
+                        }
+                        
+                    }
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Cilindraje)
