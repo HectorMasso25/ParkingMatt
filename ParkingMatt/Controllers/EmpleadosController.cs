@@ -11,9 +11,9 @@ namespace ParkingMatt.Controllers
 {
     public class EmpleadosController : Controller
     {
-        private readonly Conexion _context;
+        private readonly Context _context;
 
-        public EmpleadosController(Conexion context)
+        public EmpleadosController(Context context)
         {
             _context = context;
         }

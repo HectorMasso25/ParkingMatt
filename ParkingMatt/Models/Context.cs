@@ -2,9 +2,9 @@
 
 namespace ParkingMatt.Models
 {
-    public class Conexion : DbContext
+    public class Context : DbContext
     {
-        public Conexion(DbContextOptions<Conexion> options)
+        public Context(DbContextOptions<Context> options)
             : base(options)
         {
         }
@@ -13,5 +13,11 @@ namespace ParkingMatt.Models
         public DbSet<TipoVehiculo> TipoVehiculo { get; set; }
 
         public DbSet<Celda> Celda { get; set; }
+
+        public DbSet<Vehiculo> Vehiculos { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        { 
+        }
     }
 }

@@ -11,9 +11,9 @@ namespace ParkingMatt.Controllers
 {
     public class CeldasController : Controller
     {
-        private readonly Conexion _context;
+        private readonly Context _context;
 
-        public CeldasController(Conexion context)
+        public CeldasController(Context context)
         {
             _context = context;
         }

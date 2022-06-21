@@ -11,9 +11,9 @@ namespace ParkingMatt.Controllers
 {
     public class TipoVehiculosController : Controller
     {
-        private readonly Conexion _context;
+        private readonly Context _context;
 
-        public TipoVehiculosController(Conexion context)
+        public TipoVehiculosController(Context context)
         {
             _context = context;
         }

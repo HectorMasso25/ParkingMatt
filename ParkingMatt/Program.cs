@@ -7,7 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddEntityFrameworkNpgsql()
-    .AddDbContext<Conexion>(options =>
+    .AddDbContext<Context>(options =>
     options.UseNpgsql("" +
     "Host=localhost;" +
     "Port=5432;" +
