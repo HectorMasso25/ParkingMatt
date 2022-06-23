@@ -22,7 +22,7 @@ namespace ParkingMatt.Controllers
         public async Task<IActionResult> Index()
         {
               return _context.Celda != null ? 
-                          View(await _context.Celda.ToListAsync()) :
+                          View(await _context.Celda.OrderBy(c => c.Id).ToListAsync()) :
                           Problem("Entity set 'Conexion.Celda'  is null.");
         }
 

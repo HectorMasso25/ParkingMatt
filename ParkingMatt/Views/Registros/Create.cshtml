@@ -1,0 +1,92 @@
+﻿@model ParkingMatt.Models.Registro
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Registro</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+
+
+                <label asp-for="CcIngreso" class="control-label"></label>
+                
+                 <select asp-for="CcIngreso" class ="form-control">
+                     <option value=""> </option>
+                     @foreach (var item in ViewBag.listProp) {
+                     <option value=@item.Cc>@item.Cc - @item.Nombre</option>
+                     }
+                 </select>
+                <span asp-validation-for="CcIngreso" class="text-danger"></span>
+                
+
+            </div>
+            <div class="form-group">
+                <label asp-for="VehiculoIngreso" class="control-label"></label>
+                <select asp-for="VehiculoIngreso" class ="form-control">
+                     <option value=""> </option>
+                     @foreach (var it in ViewBag.listVehi) {
+                        @if(true/*Recordar correjir o eliminar ela condición de este If*/)
+                        {
+                             <option value=@it.Placa>@it.Placa</option>
+                        }
+                       
+                     }
+                 </select>
+                <span asp-validation-for="VehiculoIngreso" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FechaIngreso" class="control-label"></label>
+                <input asp-for="FechaIngreso" class="form-control" />
+                <span asp-validation-for="FechaIngreso" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="HoraIngreso" class="control-label"></label>
+                <input asp-for="HoraIngreso" class="form-control" />
+                <span asp-validation-for="HoraIngreso" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FechaSalida" class="control-label"></label>
+                <input asp-for="FechaSalida" class="form-control" />
+                <span asp-validation-for="FechaSalida" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="HoraSalida" class="control-label"></label>
+                <input asp-for="HoraSalida" class="form-control" />
+                <span asp-validation-for="HoraSalida" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Celda" class="control-label"></label>
+               
+
+                 <select asp-for="Celda" class ="form-control">
+                     <option value=""> </option>
+                     @foreach (var i in ViewBag.listCelda) {
+                        
+                             <option value=@i.Id>@i.Id</option>
+                        
+                       
+                     }
+                 </select>
+                <span asp-validation-for="Celda" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

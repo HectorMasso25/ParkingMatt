@@ -2,14 +2,30 @@
 
 @{
     ViewData["Title"] = "Details";
+   
 }
+<style>
+    .avatar{
+        vertical-align: middle;
+        width: 50%;
+        height: 50%;
+        border-radius: 50%;
+    }
 
+</style>
 <h1>Details</h1>
 
 <div>
     <h4>Vehiculo</h4>
     <hr />
     <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Placa)
+           
+        </dt>
+        <dd class = "col-sm-10">
+             @Html.DisplayFor(model => model.Placa)
+        </dd>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.TipoId)
         </dt>
@@ -53,9 +69,12 @@
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Photo)
+
         </dd>
     </dl>
+     <img class="avatar" src="@Model?.Photo" alt="">
 </div>
+
 <div>
     <a asp-action="Edit" asp-route-id="@Model?.Placa">Edit</a> |
     <a asp-action="Index">Back to List</a>

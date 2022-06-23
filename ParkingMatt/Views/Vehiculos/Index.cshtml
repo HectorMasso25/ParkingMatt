@@ -1,10 +1,18 @@
 ﻿@model IEnumerable<ParkingMatt.Models.Vehiculo>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Vehículos Matt";
 }
+<style>
+    .avatar{
+        vertical-align: middle;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+    }
 
-<h1>Index</h1>
+</style>
+<h1>Vehiculos Mattelsa</h1>
 
 <p>
     <a asp-action="Create">Create New</a>
@@ -12,6 +20,10 @@
 <table class="table">
     <thead>
         <tr>
+             <th>
+                @Html.DisplayNameFor(model => model.Photo)
+            </th>
+           
              <th>
                 @Html.DisplayNameFor(model => model.Placa)
             </th>
@@ -21,21 +33,7 @@
             <th>
                 @Html.DisplayNameFor(model => model.PropietarioId)
             </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Cilindraje)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Tiempos)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Modelo)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.NumPuertas)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Photo)
-            </th>
+           
             <th></th>
         </tr>
     </thead>
@@ -43,46 +41,20 @@
 @foreach (var item in Model) {
         <tr>
             <td>
+               <img src="@item.Photo" alt="" class="avatar"/>
+            </td>
+            <td>
                 @Html.DisplayFor(modelItem => item.Placa)
             </td>
 
             <td>
                 
-                    @foreach (var i in ViewBag.tipoVehiculo)
-                    {
-                         @if (item.TipoId == i.veh.TipoId)
-                        {
-                            @(i.tp.Nombre)
-                        }
-                        
-                    }
+                  @Html.DisplayFor(modelItem => item.TipoId) 
                
             </td>
             <td>
                 
-                @foreach (var i in ViewBag.empleadoVehiculos)
-                    {
-                         @if (item.PropietarioId == i.veh.PropietarioId)
-                        {
-                            @(i.emp.Nombre)
-                        }
-                        
-                    }
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Cilindraje)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Tiempos)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Modelo)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.NumPuertas)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Photo)
+                @Html.DisplayFor(modelItem => item.PropietarioId) 
             </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.Placa">Edit</a> |

@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using ParkingMatt.Models;
 
 namespace ParkingMatt.Models
 {
@@ -7,6 +8,8 @@ namespace ParkingMatt.Models
         public Context(DbContextOptions<Context> options)
             : base(options)
         {
+            AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+            AppContext.SetSwitch("Npgsql.DisableDateTimeInfinityConversions", true);
         }
         public DbSet<Empleado> Empleados { get; set; }
 
@@ -16,8 +19,7 @@ namespace ParkingMatt.Models
 
         public DbSet<Vehiculo> Vehiculos { get; set; }
 
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
-        { 
-        }
+
+        public DbSet<Registro> Registro { get; set; }
     }
 }

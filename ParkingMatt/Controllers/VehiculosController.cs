@@ -19,18 +19,21 @@ namespace ParkingMatt.Controllers
         }
 
         // GET: Vehiculos
-        public async Task<IActionResult> Index()
+        public IActionResult Index()
         {
-            //Buscar como hacerlo mejor y reducir de 3 a 1 consulta
-            var empleadoVehiculo = _context.Vehiculos.Join(_context.Empleados,veh => veh.PropietarioId,emp => emp.Cc,(veh,emp) => new { veh,emp }).ToList();
-            var tipoVehiculo= _context.Vehiculos.Join(_context.TipoVehiculo, veh => veh.TipoId, tp => tp.Id, (veh, tp) => new { veh, tp }).ToList();
-            ViewData["empleadoVehiculos"] = empleadoVehiculo;
-            ViewData["tipoVehiculo"] = tipoVehiculo;
-            //--------------------------------------------
+            /*var prueba = (from v in _context.Vehiculos
+                          join t in _context.TipoVehiculo on v.TipoId equals t.Id
+                          join e in _context.Empleados on v.PropietarioId equals e.Cc
+                          where v.TipoId == t.Id && v.PropietarioId == e.Cc
+                          select new{ v.Placa, t.Nombre, e.cc}
+                          );*/
 
-              return _context.Vehiculos != null ? 
+
+            List<Vehiculo> vehiculos = _context.Vehiculos.ToList();
+           return View(vehiculos);
+            /*return _context.Vehiculos != null ? 
                           View(await _context.Vehiculos.ToListAsync()) :
-                          Problem("Entity set 'Conexion.Vehiculos'  is null.");
+                          Problem("Entity set 'Conexion.Vehiculos'  is null.");*/
         }
 
         // GET: Vehiculos/Details/5
@@ -63,7 +66,7 @@ namespace ParkingMatt.Controllers
         {
             ViewData["listTipo"] = _context.TipoVehiculo.ToList();
             ViewData["listProp"] = _context.Empleados.ToList();
-             
+            
             return View();
         }
 
@@ -113,7 +116,7 @@ namespace ParkingMatt.Controllers
             {
                 return NotFound();
             }
-
+           
             if (ModelState.IsValid)
             {
                 try

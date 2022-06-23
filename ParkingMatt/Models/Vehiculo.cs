@@ -8,6 +8,9 @@ namespace ParkingMatt.Models
     [Table("vehiculo")]
     public class Vehiculo
     {
+
+       
+
         [Column("placa")]
         [Display(Name = "Placa Vehículo")]
         [Required]
@@ -47,6 +50,9 @@ namespace ParkingMatt.Models
 
         [Column("photo")]
         public string Photo { get; set; }
+
+       /*public string NombreTipo { get; set; }
+       public string NombreProp { get; set; }*/
 
     }
 }
